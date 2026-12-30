@@ -15,9 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip Payload
+      - name: Unpack Android Project
         run: |
-          if [ -f "Payload.zip" ]; then
+          if [ -f "project_source.txt" ]; then
+            python3 -c 'import json, os; d = json.load(open("project_source.txt", encoding="utf-8")); [os.makedirs(os.path.dirname(k), exist_ok=True) for k in d if os.path.dirname(k)]; [open(k, "w", encoding="utf-8").write(v) for k, v in d.items()]'
+          elif [ -f "Payload.zip" ]; then
             unzip -o -q Payload.zip
           fi
 
